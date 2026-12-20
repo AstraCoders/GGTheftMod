@@ -6,6 +6,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.Identifier;
 import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.CuriosResources;
+import top.theillusivec4.curios.api.CuriosSlotTypes;
 import top.theillusivec4.curios.api.type.ISlotType;
 import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
 import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
@@ -13,6 +15,7 @@ import rok.theft.init.Registry;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /*
  * @author Lucasmellof, Lucas de Mello Freitas created on 11/10/2026
@@ -32,9 +35,9 @@ final class CuriosTheftInventory implements Container {
             int slots = handler.getSlots();
             if (slots > 0) {
                 groups.add(new SlotGroup(handler, size, slots));
-                CurioSlotType type = new CurioSlotType(identifier, CuriosApi.getSlot(identifier, false)
+                CurioSlotType type = new CurioSlotType(identifier, Optional.ofNullable(CuriosSlotTypes.getSlotType(identifier, false))
                         .map(ISlotType::getIcon)
-                        .orElse(Identifier.fromNamespaceAndPath(CuriosApi.MODID, "slot/empty_curio_slot")));
+                        .orElse(Identifier.fromNamespaceAndPath(CuriosResources.MOD_ID, "slot/empty_curio_slot")));
                 for (int i = 0; i < slots; i++) slotTypes.add(type);
                 size += slots;
             }

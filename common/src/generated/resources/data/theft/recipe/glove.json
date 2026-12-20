@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "L": "#c:leathers"
   },
@@ -10,7 +9,6 @@
     "LLL"
   ],
   "result": {
-    "count": 1,
     "id": "theft:glove"
   }
 }

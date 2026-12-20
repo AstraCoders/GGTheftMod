@@ -20,7 +20,7 @@ import rok.theft.datagen.DataGenerator;
 @Mod(Theft.MOD_ID)
 public final class TheftNeoForge {
     public TheftNeoForge(IEventBus modBus, ModContainer container) {
-        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, NeoForgeConfig.SPEC);
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SYNCED, NeoForgeConfig.SPEC);
         NeoForgeRegistry.register(modBus);
         modBus.addListener(DataGenerator::onGatherData);
         NeoForgeNetwork.register(modBus);
