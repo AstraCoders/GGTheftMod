@@ -11,7 +11,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -163,7 +163,7 @@ public class CustomChestContainer extends AbstractContainerMenu {
 
 
 	@Override
-	public void clicked(int pSlotId, int pDragType, @NotNull ClickType pClickType, Player pPlayer) {
+	public void clicked(int pSlotId, int pDragType, @NotNull ContainerInput pClickType, Player pPlayer) {
 		if (pSlotId < 0) return;
 		CustomSlot slot = (CustomSlot) getSlot(pSlotId);
 		if (isMissingItem(slot)) {
@@ -176,7 +176,7 @@ public class CustomChestContainer extends AbstractContainerMenu {
 			return;
 		}
 
-		if (pClickType.equals(ClickType.PICKUP_ALL)) return;
+		if (pClickType.equals(ContainerInput.PICKUP_ALL)) return;
 
 		if (Config.COMMON.LIMIT_STEAL_ITEM.get()) {
 			if (slot.hasItem() && !slot.isPlayerInventory()) {

@@ -1,9 +1,8 @@
 {
   "pack": {
     "description": "theft resources",
-    "pack_format": 75,
-    "supported_formats": [75, 94],
-    "min_format": [75, 0],
-    "max_format": [94, 1]
+    "pack_format": 84,
+    "min_format": [84, 0],
+    "max_format": [101, 1]
   }
 }

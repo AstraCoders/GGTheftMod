@@ -44,7 +44,7 @@ public class ThiefGloveItem extends Item {
 		// COOLDOWN
 		if (player.getCooldowns().isOnCooldown(pStack)) {
 			player.playSound(SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), 0.3F, 1F);
-			player.displayClientMessage(Component.translatable("cooldown.theft.left"), true);
+			player.sendOverlayMessage(Component.translatable("cooldown.theft.left"));
 			return InteractionResult.FAIL;
 		}
 

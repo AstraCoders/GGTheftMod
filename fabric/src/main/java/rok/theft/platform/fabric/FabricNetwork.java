@@ -10,7 +10,7 @@ final class FabricNetwork {
     private FabricNetwork() {}
 
     static void register() {
-        PayloadTypeRegistry.playS2C().register(StartTheftPayload.TYPE, StartTheftPayload.STREAM_CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(StartTheftPayload.TYPE, StartTheftPayload.STREAM_CODEC);
     }
 
     static void registerClient() {

@@ -2,7 +2,7 @@ package rok.theft.mixins;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,7 +17,7 @@ import rok.theft.init.Registry;
 @Mixin(AbstractContainerMenu.class)
 public abstract class MixinContainer {
 	@Inject(method = "doClick", at = @At("HEAD"))
-	public void doClick(int pSlotId, int pDragType, ClickType pClickType, Player pPlayer, CallbackInfo ci) {
+	public void doClick(int pSlotId, int pDragType, ContainerInput pClickType, Player pPlayer, CallbackInfo ci) {
 		if (pSlotId < 0) return;
 
 		Slot slot;

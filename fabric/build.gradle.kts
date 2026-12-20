@@ -1,7 +1,7 @@
 plugins {
     id("idea")
     id("multiloader-loader")
-    id("net.fabricmc.fabric-loom-remap")
+    id("net.fabricmc.fabric-loom")
     id("net.darkhax.curseforgegradle")
     id("com.modrinth.minotaur")
 }
@@ -25,9 +25,6 @@ repositories {
 }
 
 loom {
-    mixin {
-        defaultRefmapName = "theft.refmap.json"
-    }
     mods {
         create(mod_id) { sourceSet(sourceSets.main.get()) }
     }
@@ -56,10 +53,9 @@ loom {
 
 dependencies {
     minecraft("com.mojang:minecraft:$minecraft_version")
-    mappings(loom.officialMojangMappings())
-    modImplementation("net.fabricmc:fabric-loader:$fabric_loader_version")
-    modImplementation("net.fabricmc.fabric-api:fabric-api:$fabric_api_version")
-    modImplementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:21.11.1")
+    implementation("net.fabricmc:fabric-loader:$fabric_loader_version")
+    implementation("net.fabricmc.fabric-api:fabric-api:$fabric_api_version")
+    implementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:26.1.5")
     compileOnly("com.electronwill.night-config:toml:3.8.3")
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -83,10 +79,10 @@ tasks.processResources {
 }
 
 tasks.register<net.darkhax.curseforgegradle.TaskPublishCurseForge>("publishCurseForge") {
-    dependsOn(tasks.named("remapJar"))
+    dependsOn(tasks.named("jar"))
     group = "publishing"
     apiToken = rootProject.extra["curseforgeKey"] as String
-    val mainFile = upload(curseforge_project_id.toLong(), tasks.named("remapJar"))
+    val mainFile = upload(curseforge_project_id.toLong(), tasks.named("jar"))
     mainFile.releaseType = "release"
     mainFile.changelogType = "markdown"
     mainFile.changelog = rootProject.extra["modChangelog"] as String
@@ -100,7 +96,7 @@ modrinth {
     versionNumber.set("$mod_version-$minecraft_version-fabric")
     versionName.set("$mod_version for Fabric $minecraft_version")
     versionType.set("release")
-    uploadFile.set(tasks.named("remapJar"))
+    uploadFile.set(tasks.named("jar"))
     gameVersions.add(minecraft_version)
     changelog.set(rootProject.extra["modChangelog"] as String)
     loaders.add("fabric")
