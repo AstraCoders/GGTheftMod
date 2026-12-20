@@ -76,13 +76,13 @@ tasks.processResources {
 
 dependencies {
     compileOnly("org.spongepowered:mixin:0.8.5")
-    compileOnly("top.theillusivec4.curios:curios-neoforge:15.0.1+26.1.2:api")
-    runtimeOnly("top.theillusivec4.curios:curios-neoforge:15.0.1+26.1.2")
+    compileOnly("top.theillusivec4.curios:curios-neoforge:16.0.1+26.2:api")
+    runtimeOnly("top.theillusivec4.curios:curios-neoforge:16.0.1+26.2")
 
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testImplementation("net.neoforged:testframework:$neoforge_version")
-    testImplementation("top.theillusivec4.curios:curios-neoforge:15.0.1+26.1.2:api")
+    testImplementation("top.theillusivec4.curios:curios-neoforge:16.0.1+26.2:api")
 }
 
 tasks.test {

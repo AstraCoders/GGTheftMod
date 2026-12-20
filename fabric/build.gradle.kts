@@ -55,7 +55,7 @@ dependencies {
     minecraft("com.mojang:minecraft:$minecraft_version")
     implementation("net.fabricmc:fabric-loader:$fabric_loader_version")
     implementation("net.fabricmc.fabric-api:fabric-api:$fabric_api_version")
-    implementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:26.1.5")
+    implementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:26.2.1")
     compileOnly("com.electronwill.night-config:toml:3.8.3")
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")

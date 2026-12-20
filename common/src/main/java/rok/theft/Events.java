@@ -5,7 +5,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -104,7 +103,7 @@ public final class Events {
     }
 
     public static void onDeath(LivingEntity entity) {
-        if (entity.level().isClientSide() || entity.getType() != EntityType.PLAYER || !watching.containsKey(entity.getUUID())) return;
+        if (entity.level().isClientSide() || !(entity instanceof ServerPlayer) || !watching.containsKey(entity.getUUID())) return;
         UUID playerId = watching.get(entity.getUUID());
         ServerPlayer player = entity.level().getServer().getPlayerList().getPlayer(playerId);
         if (player != null) player.closeContainer();
