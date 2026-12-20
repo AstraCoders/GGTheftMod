@@ -25,7 +25,11 @@ public final class NeoForgeTheftLootModifier extends LootModifier {
             ).apply(instance, NeoForgeTheftLootModifier::new));
 
     public NeoForgeTheftLootModifier(LootItemCondition[] conditions, Item item) {
-        super(conditions);
+        this(conditions, 0, item);
+    }
+
+    public NeoForgeTheftLootModifier(LootItemCondition[] conditions, int priority, Item item) {
+        super(conditions, priority);
         this.item = item;
     }
 
