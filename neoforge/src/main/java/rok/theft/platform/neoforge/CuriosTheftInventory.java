@@ -4,7 +4,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.ISlotType;
 import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
@@ -34,7 +34,7 @@ final class CuriosTheftInventory implements Container {
                 groups.add(new SlotGroup(handler, size, slots));
                 CurioSlotType type = new CurioSlotType(identifier, CuriosApi.getSlot(identifier, false)
                         .map(ISlotType::getIcon)
-                        .orElse(ResourceLocation.fromNamespaceAndPath(CuriosApi.MODID, "slot/empty_curio_slot")));
+                        .orElse(Identifier.fromNamespaceAndPath(CuriosApi.MODID, "slot/empty_curio_slot")));
                 for (int i = 0; i < slots; i++) slotTypes.add(type);
                 size += slots;
             }
@@ -68,25 +68,25 @@ final class CuriosTheftInventory implements Container {
 
     @Override
     public ItemStack getItem(int index) {
-        SlotRef slot = getSlot(index);
+        SlotRef slot = getSlotRef(index);
         return slot == null ? ItemStack.EMPTY : slot.handler.getStackInSlot(slot.index);
     }
 
     @Override
     public ItemStack removeItem(int index, int count) {
-        SlotRef slot = getSlot(index);
+        SlotRef slot = getSlotRef(index);
         return slot == null ? ItemStack.EMPTY : extract(slot, count);
     }
 
     @Override
     public ItemStack removeItemNoUpdate(int index) {
-        SlotRef slot = getSlot(index);
+        SlotRef slot = getSlotRef(index);
         return slot == null ? ItemStack.EMPTY : extract(slot, Integer.MAX_VALUE);
     }
 
     @Override
     public void setItem(int index, ItemStack stack) {
-        SlotRef slot = getSlot(index);
+        SlotRef slot = getSlotRef(index);
         if (slot != null) slot.handler.setStackInSlot(slot.index, stack);
     }
 
@@ -100,7 +100,7 @@ final class CuriosTheftInventory implements Container {
 
     @Override
     public boolean canPlaceItem(int index, ItemStack stack) {
-        SlotRef slot = getSlot(index);
+        SlotRef slot = getSlotRef(index);
         return slot != null && slot.handler.isItemValid(slot.index, stack);
     }
 
@@ -111,7 +111,7 @@ final class CuriosTheftInventory implements Container {
         }
     }
 
-    private SlotRef getSlot(int index) {
+    private SlotRef getSlotRef(int index) {
         if (index < 0 || index >= size) return null;
         for (SlotGroup group : groups) {
             if (index < group.start + group.size) {
@@ -133,5 +133,5 @@ final class CuriosTheftInventory implements Container {
 
     private record SlotGroup(IDynamicStackHandler handler, int start, int size) {}
     private record SlotRef(IDynamicStackHandler handler, int index) {}
-    record CurioSlotType(String identifier, ResourceLocation icon) {}
+    record CurioSlotType(String identifier, Identifier icon) {}
 }

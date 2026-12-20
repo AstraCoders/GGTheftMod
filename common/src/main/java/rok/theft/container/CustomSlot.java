@@ -1,13 +1,15 @@
 package rok.theft.container;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.equipment.Equippable;
 import rok.theft.Config;
 
 /*
@@ -17,7 +19,7 @@ public class CustomSlot extends Slot {
     boolean active = true;
     private final boolean curiosSlot;
     private String curiosIdentifier;
-    private ResourceLocation curiosIcon;
+    private Identifier curiosIcon;
 
     public CustomSlot(Container pContainer, int pIndex, int pX, int pY) {
         this(pContainer, pIndex, pX, pY, false);
@@ -33,8 +35,9 @@ public class CustomSlot extends Slot {
         if (curiosSlot) return false;
         if (isPlayerInventory()) return true;
         if (getContainerSlot() > 4) return true;
-        if (!(pStack.getItem() instanceof ArmorItem)) return false;
-        EquipmentSlot eqp = ((ArmorItem) pStack.getItem()).getEquipmentSlot();
+        Equippable equippable = pStack.get(DataComponents.EQUIPPABLE);
+        if (equippable == null) return false;
+        EquipmentSlot eqp = equippable.slot();
         return switch (getContainerSlot()) {
             case 0 -> eqp.equals(EquipmentSlot.HEAD);
             case 1 -> eqp.equals(EquipmentSlot.CHEST);
@@ -60,19 +63,19 @@ public class CustomSlot extends Slot {
     }
 
     public boolean isPlayerInventory() {
-        return !curiosSlot && container.getContainerSize() <= 41;
+        return !curiosSlot && container instanceof Inventory;
     }
 
     public boolean isCuriosSlot() {
         return curiosSlot;
     }
 
-    public void setCuriosType(String identifier, ResourceLocation icon) {
+    public void setCuriosType(String identifier, Identifier icon) {
         this.curiosIdentifier = identifier;
         this.curiosIcon = icon;
     }
 
-    public ResourceLocation getCuriosIcon() {
+    public Identifier getCuriosIcon() {
         return curiosIcon;
     }
 

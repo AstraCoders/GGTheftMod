@@ -1,6 +1,9 @@
 package rok.theft.container;
 
+import com.mojang.datafixers.util.Pair;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.Container;
@@ -12,16 +15,13 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.resources.ResourceLocation;
-import com.mojang.datafixers.util.Pair;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
-import rok.theft.enchantments.PocketChainEnchant;
 import org.jetbrains.annotations.NotNull;
 import rok.theft.Config;
 import rok.theft.Constants;
 import rok.theft.Events;
+import rok.theft.enchantments.PocketChainEnchant;
 import rok.theft.init.Registry;
 
 import java.util.HashSet;
@@ -53,7 +53,7 @@ public class CustomChestContainer extends AbstractContainerMenu {
 		this(pContainerId, pPlayerInventory, curiosSlots, List.of());
 	}
 
-	public CustomChestContainer(int pContainerId, Inventory pPlayerInventory, int curiosSlots, List<Pair<String, ResourceLocation>> curiosTypes) {
+	public CustomChestContainer(int pContainerId, Inventory pPlayerInventory, int curiosSlots, List<Pair<String, Identifier>> curiosTypes) {
 		this(Registry.CUSTOM_CHEST.get(), pContainerId, pPlayerInventory, new SimpleContainer(45 + curiosSlots), null, curiosTypes);
 	}
 
@@ -65,7 +65,7 @@ public class CustomChestContainer extends AbstractContainerMenu {
 		this(pType, pContainerId, pPlayerInventory, pContainer, glove, List.of());
 	}
 
-	private CustomChestContainer(MenuType<?> pType, int pContainerId, Inventory pPlayerInventory, Container pContainer, ItemStack glove, List<Pair<String, ResourceLocation>> curiosTypes) {
+	private CustomChestContainer(MenuType<?> pType, int pContainerId, Inventory pPlayerInventory, Container pContainer, ItemStack glove, List<Pair<String, Identifier>> curiosTypes) {
 		super(pType, pContainerId);
 		checkContainerSize(pContainer, 45);
 		this.container = pContainer;
@@ -199,7 +199,7 @@ public class CustomChestContainer extends AbstractContainerMenu {
 
 		// time in cooldown
 		if (Config.COMMON.COOLDOWN_TO_STEAL.get() != 0 && glove != null) {
-			pPlayer.getCooldowns().addCooldown(glove.getItem(), Config.COMMON.COOLDOWN_TO_STEAL.get() * 20);
+			pPlayer.getCooldowns().addCooldown(glove, Config.COMMON.COOLDOWN_TO_STEAL.get() * 20);
 		}
 
 		// creating missing item

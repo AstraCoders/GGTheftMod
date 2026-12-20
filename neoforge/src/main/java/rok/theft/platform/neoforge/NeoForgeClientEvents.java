@@ -11,7 +11,7 @@ import rok.theft.init.Registry;
 /*
  * @author Lucasmellof, Lucas de Mello Freitas created on 05/10/2026
  */
-@EventBusSubscriber(modid = Theft.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = Theft.MOD_ID, value = Dist.CLIENT)
 final class NeoForgeClientEvents {
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {

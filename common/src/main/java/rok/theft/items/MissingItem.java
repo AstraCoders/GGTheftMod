@@ -1,24 +1,24 @@
 package rok.theft.items;
 
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.TooltipDisplay;
 import rok.theft.Constants;
 import rok.theft.utils.TimeFrame;
 
-import java.util.List;
+import java.util.function.Consumer;
 
 /*
  * @author Rok, Pedro Lucas N M Machado created on 24/08/2022
  */
 public class MissingItem extends Item {
-	public MissingItem() {
-		super(new Properties().stacksTo(1));
+	public MissingItem(Item.Properties properties) {
+		super(properties.stacksTo(1));
 	}
-
 
 	@Override
 	public Component getName(ItemStack pStack) {
@@ -26,16 +26,16 @@ public class MissingItem extends Item {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack pStack, Item.TooltipContext pContext, List<Component> pTooltip, TooltipFlag pFlag) {
+	public void appendHoverText(ItemStack pStack, Item.TooltipContext pContext, TooltipDisplay pTooltipDisplay, Consumer<Component> pTooltipAdder, TooltipFlag pFlag) {
 		var stolenTime = pStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
 
 		if (!stolenTime.contains(Constants.STOLEN_TIME_NBT)) {
 			return;
 		}
 
-		long time = System.currentTimeMillis() - stolenTime.getLong(Constants.STOLEN_TIME_NBT);
+		long time = System.currentTimeMillis() - stolenTime.getLongOr(Constants.STOLEN_TIME_NBT, 0L);
 		String formattedTime = new TimeFrame(time).getFormatedDiscursive();
-		pTooltip.add(Component.translatable("item.theft.missing.lore.1", formattedTime));
-		pTooltip.add(Component.translatable("item.theft.missing.lore.2"));
+		pTooltipAdder.accept(Component.translatable("item.theft.missing.lore.1", formattedTime));
+		pTooltipAdder.accept(Component.translatable("item.theft.missing.lore.2"));
 	}
 }

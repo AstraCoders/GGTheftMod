@@ -1,7 +1,9 @@
 {
   "pack": {
     "description": "theft resources",
-    "pack_format": 34,
-    "neoforge:server_data_pack_format": 48
+    "pack_format": 75,
+    "supported_formats": [75, 94],
+    "min_format": [75, 0],
+    "max_format": [94, 1]
   }
 }

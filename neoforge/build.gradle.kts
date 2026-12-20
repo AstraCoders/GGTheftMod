@@ -42,13 +42,18 @@ neoForge {
         }
         create("server") { server() }
         create("data") {
-            data()
-            programArguments.addAll("--mod", mod_id, "--all", "--output", file("src/generated/resources/").absolutePath, "--existing", file("src/main/resources/").absolutePath)
+            serverData()
+            programArguments.addAll("--mod", mod_id, "--all", "--output", rootProject.file("common/src/generated/resources/").absolutePath, "--existing", file("src/main/resources/").absolutePath, "--existing", rootProject.file("common/src/main/resources/").absolutePath)
         }
     }
 
     mods {
         create(mod_id) { sourceSet(sourceSets.main.get()) }
+    }
+
+    unitTest {
+        enable()
+        testedMod.set(mods.named(mod_id))
     }
 }
 
@@ -71,12 +76,17 @@ tasks.processResources {
 
 dependencies {
     compileOnly("org.spongepowered:mixin:0.8.5")
-    compileOnly("top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1:api")
-    runtimeOnly("top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1")
+    compileOnly("top.theillusivec4.curios:curios-neoforge:14.0.0+1.21.11:api")
+    runtimeOnly("top.theillusivec4.curios:curios-neoforge:14.0.0+1.21.11")
 
-    runtimeOnly("curse.maven:shatterbyte-lib-916747:8040848")
-    runtimeOnly("curse.maven:relics-mod-445274:8158315")
-    runtimeOnly("curse.maven:architectury-api-419699:8492726")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation("net.neoforged:testframework:$neoforge_version")
+    testImplementation("top.theillusivec4.curios:curios-neoforge:14.0.0+1.21.11:api")
+}
+
+tasks.test {
+    useJUnitPlatform()
 }
 
 tasks.register<net.darkhax.curseforgegradle.TaskPublishCurseForge>("publishCurseForge") {

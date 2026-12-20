@@ -7,7 +7,7 @@ import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import rok.theft.Events;
 import rok.theft.Theft;
 
-@EventBusSubscriber(modid = Theft.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = Theft.MOD_ID, value = Dist.CLIENT)
 final class NeoForgeTooltipEvents {
     @SubscribeEvent
     public static void onTooltip(RenderTooltipEvent.Pre event) {

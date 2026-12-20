@@ -22,7 +22,7 @@ final class FabricLoot {
 
     static void register() {
         LootTableEvents.MODIFY.register((key, table, source, registries) -> {
-            if (!TABLES.contains(key.location().toString()) || !Config.COMMON.GENERATE_LOOT.get()) return;
+            if (!TABLES.contains(key.identifier().toString()) || !Config.COMMON.GENERATE_LOOT.get()) return;
             float chance = 1.0F - Config.COMMON.GENERATE_LOOT_CHANCE.get() / 100.0F;
             table.withPool(LootPool.lootPool()
                     .setRolls(ConstantValue.exactly(1))

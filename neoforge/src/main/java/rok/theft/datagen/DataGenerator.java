@@ -9,9 +9,9 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 public final class DataGenerator {
     private DataGenerator() {}
 
-    public static void onGatherData(GatherDataEvent event) {
+    public static void onGatherData(GatherDataEvent.Server event) {
         PackOutput output = event.getGenerator().getPackOutput();
-        event.getGenerator().addProvider(event.includeServer(),
-                new RecipeGen(output, event.getLookupProvider()));
+        event.getGenerator().addProvider(true,
+                new RecipeGen.Runner(output, event.getLookupProvider()));
     }
 }

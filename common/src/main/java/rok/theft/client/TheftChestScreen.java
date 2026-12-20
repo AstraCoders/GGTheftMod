@@ -1,13 +1,12 @@
 package rok.theft.client;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
-import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import rok.theft.Config;
 import rok.theft.Theft;
@@ -69,11 +68,12 @@ public class TheftChestScreen extends AbstractContainerScreen<CustomChestContain
     /**
      * The ResourceLocation containing the chest GUI texture.
      */
-    private static final ResourceLocation CONTAINER_BACKGROUND = ResourceLocation.fromNamespaceAndPath(Theft.MOD_ID, "textures/gui/container/theft_inventory.png");
-    private static final ResourceLocation CONTAINER_INFO_ITEM = ResourceLocation.fromNamespaceAndPath(Theft.MOD_ID, "textures/gui/container/inv_info_item.png");
-    private static final ResourceLocation CONTAINER_INFO_TIME = ResourceLocation.fromNamespaceAndPath(Theft.MOD_ID, "textures/gui/container/inv_info_time.png");
-    private static final ResourceLocation CURIOS_BACKGROUND = ResourceLocation.fromNamespaceAndPath("curios", "textures/gui/curios/inventory.png");
+    private static final Identifier CONTAINER_BACKGROUND = Identifier.fromNamespaceAndPath(Theft.MOD_ID, "textures/gui/container/theft_inventory.png");
+    private static final Identifier CONTAINER_INFO_ITEM = Identifier.fromNamespaceAndPath(Theft.MOD_ID, "textures/gui/container/inv_info_item.png");
+    private static final Identifier CONTAINER_INFO_TIME = Identifier.fromNamespaceAndPath(Theft.MOD_ID, "textures/gui/container/inv_info_time.png");
+    private static final Identifier CURIOS_BACKGROUND = Identifier.fromNamespaceAndPath("curios", "textures/gui/curios/inventory.png");
 
+    @Override
     public void render(GuiGraphics pMatrixStack, int pMouseX, int pMouseY, float pPartialTicks) {
         this.renderBackground(pMatrixStack, pMouseX, pMouseY, pPartialTicks);
         super.render(pMatrixStack, pMouseX, pMouseY, pPartialTicks);
@@ -82,15 +82,11 @@ public class TheftChestScreen extends AbstractContainerScreen<CustomChestContain
         if (infoItem) this.renderInfo(pMatrixStack, CONTAINER_INFO_ITEM);
         this.renderTooltip(pMatrixStack, pMouseX, pMouseY);
         if (this.hoveredSlot instanceof CustomSlot slot && !slot.hasItem() && slot.getCuriosTooltip() != null) {
-            pMatrixStack.renderTooltip(this.font, slot.getCuriosTooltip(), pMouseX, pMouseY);
+            pMatrixStack.setTooltipForNextFrame(this.font, slot.getCuriosTooltip(), pMouseX, pMouseY);
         }
-
 
         int i = (this.width - this.imageWidth) / 2;
         int j = (this.height - this.imageHeight) / 2;
-
-
-//        pMatrixStack.drawString(this.font, Component.literal("By Rok and Carmello"), i + 10, j + 58, 255255255); // 11141120 - i-8, j + 58
 
         // Item Limit
         if (Config.COMMON.LIMIT_STEAL_ITEM.get())
@@ -113,30 +109,29 @@ public class TheftChestScreen extends AbstractContainerScreen<CustomChestContain
     }
 
     private int getColorByNumber(int value) {
-        int color = -12829636;
+        int color = 0xFF3C3C3C;
         if (value < 2) {
-            color = 11141120;
+            color = 0xFFAA0000;
         } else if (value < 4) {
-            color = 16733525;
+            color = 0xFFFF5555;
         }
         return color;
     }
 
+    @Override
     protected void renderBg(GuiGraphics pMatrixStack, float pPartialTicks, int pX, int pY) {
-        RenderSystem.clearColor(1.0F, 1.0F, 1.0F, 1.0F);
         int i = (this.width - this.imageWidth) / 2;
         int j = (this.height - this.imageHeight) / 2;
         int menuLeft = i + container.getCuriosPanelWidth();
-        pMatrixStack.blit(CONTAINER_BACKGROUND, menuLeft, j, 0, 0, 176, this.containerRows * 18 + 17);
-        pMatrixStack.blit(CONTAINER_BACKGROUND, menuLeft, j + this.containerRows * 18 + 17, 0, 126, 176, 96);
+        pMatrixStack.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND, menuLeft, j, 0, 0, 176, this.containerRows * 18 + 17, 256, 256);
+        pMatrixStack.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND, menuLeft, j + this.containerRows * 18 + 17, 0, 126, 176, 96, 256, 256);
         if (container.getCuriosColumns() > 0) renderCuriosPanel(pMatrixStack, menuLeft, j);
     }
 
     private void renderCuriosSlotIcons(GuiGraphics graphics) {
         for (var menuSlot : container.slots) {
             if (menuSlot instanceof CustomSlot slot && slot.isCuriosSlot() && slot.isActive() && !slot.hasItem() && slot.getCuriosIcon() != null) {
-                graphics.blit(this.leftPos + slot.x, this.topPos + slot.y, 0, 16, 16,
-                        this.minecraft.getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(slot.getCuriosIcon()));
+                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, slot.getCuriosIcon(), this.leftPos + slot.x, this.topPos + slot.y, 16, 16);
             }
         }
     }
@@ -150,29 +145,27 @@ public class TheftChestScreen extends AbstractContainerScreen<CustomChestContain
             int rows = container.getCuriosRowsInColumn(column);
             int panelHeight = 7 + rows * 18;
             int textureX = 91 + (column == 0 ? 0 : 7);
-            graphics.blit(CURIOS_BACKGROUND, menuLeft + xOffset, yOffset, textureX, 0, 25, panelHeight);
-            graphics.blit(CURIOS_BACKGROUND, menuLeft + xOffset, yOffset + panelHeight, textureX, 159, 25, 7);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, CURIOS_BACKGROUND, menuLeft + xOffset, yOffset, textureX, 0, 25, panelHeight, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, CURIOS_BACKGROUND, menuLeft + xOffset, yOffset + panelHeight, textureX, 159, 25, 7, 256, 256);
 
             if (columns == 1) {
-                graphics.blit(CURIOS_BACKGROUND, menuLeft + xOffset + 7, yOffset, textureX + 7, 0, 25, panelHeight);
-                graphics.blit(CURIOS_BACKGROUND, menuLeft + xOffset + 7, yOffset + panelHeight, textureX + 7, 159, 25, 7);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, CURIOS_BACKGROUND, menuLeft + xOffset + 7, yOffset, textureX + 7, 0, 25, panelHeight, 256, 256);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, CURIOS_BACKGROUND, menuLeft + xOffset + 7, yOffset + panelHeight, textureX + 7, 159, 25, 7, 256, 256);
             }
             xOffset += column == 0 ? 25 : 18;
         }
 
         xOffset -= columns * 18;
         for (int column = 0; column < columns; column++) {
-            graphics.blit(CURIOS_BACKGROUND, menuLeft + xOffset, yOffset + 7, 7, 7, 18, container.getCuriosRowsInColumn(column) * 18);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, CURIOS_BACKGROUND, menuLeft + xOffset, yOffset + 7, 7, 7, 18, container.getCuriosRowsInColumn(column) * 18, 256, 256);
             xOffset += 18;
         }
     }
 
-    protected void renderInfo(GuiGraphics pMatrixStack, ResourceLocation FRAME) {
-        RenderSystem.clearColor(1.0F, 1.0F, 1.0F, 1.0F);
+    protected void renderInfo(GuiGraphics pMatrixStack, Identifier FRAME) {
         int i = (this.width - this.imageWidth) / 2 + container.getCuriosPanelWidth();
         int j = (this.height - 16) / 2;
-        pMatrixStack.blit(FRAME, i, j - this.containerRows * 18 - 14, 0, 0, 176, 16);
+        pMatrixStack.blit(RenderPipelines.GUI_TEXTURED, FRAME, i, j - this.containerRows * 18 - 14, 0, 0, 176, 16, 256, 256);
     }
-
 
 }

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "L": {
-      "tag": "c:leathers"
-    }
+    "L": "#c:leathers"
   },
   "pattern": [
     "LLL",
@@ -12,8 +10,7 @@
     "LLL"
   ],
   "result": {
-    "id": "theft:glove",
-    "count": 1
-  },
-  "show_notification": true
+    "count": 1,
+    "id": "theft:glove"
+  }
 }

@@ -1,8 +1,8 @@
 package rok.theft.enchantments;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.enchantment.Enchantment;
 
 /*
@@ -11,7 +11,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 public final class PocketChainEnchant {
     public static final ResourceKey<Enchantment> KEY = ResourceKey.create(
             Registries.ENCHANTMENT,
-            ResourceLocation.fromNamespaceAndPath("theft", "pocket_chain")
+            Identifier.fromNamespaceAndPath("theft", "pocket_chain")
     );
 
     private PocketChainEnchant() {}

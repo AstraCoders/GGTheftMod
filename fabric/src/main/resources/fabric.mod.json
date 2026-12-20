@@ -20,6 +20,6 @@
     "minecraft": "~${minecraft_version}",
     "java": ">=${java_version}",
     "fabric-api": ">=${fabric_api_version}",
-    "forgeconfigapiport": ">=21.1.6"
+    "forgeconfigapiport": ">=21.11.0"
   }
 }

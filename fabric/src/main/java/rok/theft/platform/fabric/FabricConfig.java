@@ -1,17 +1,18 @@
 package rok.theft.platform.fabric;
 
-import fuzs.forgeconfigapiport.fabric.api.forge.v4.ForgeConfigRegistry;
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.ModConfigSpec;
+import org.apache.commons.lang3.tuple.Pair;
 import rok.theft.Config;
 import rok.theft.Theft;
 
 final class FabricConfig {
     private static final Values VALUES;
-    private static final ForgeConfigSpec SPEC;
+    private static final ModConfigSpec SPEC;
 
     static {
-        var pair = new ForgeConfigSpec.Builder().configure(Values::new);
+        Pair<Values, ModConfigSpec> pair = new ModConfigSpec.Builder().configure(Values::new);
         VALUES = pair.getLeft();
         SPEC = pair.getRight();
         Config.COMMON.DAMAGE_ITEM = VALUES.DAMAGE_ITEM::get;
@@ -34,27 +35,27 @@ final class FabricConfig {
     private FabricConfig() {}
 
     static void register() {
-        ForgeConfigRegistry.INSTANCE.register(Theft.MOD_ID, ModConfig.Type.COMMON, SPEC);
+        ConfigRegistry.INSTANCE.register(Theft.MOD_ID, ModConfig.Type.COMMON, SPEC);
     }
 
     private static final class Values {
-        final ForgeConfigSpec.BooleanValue DAMAGE_ITEM;
-        final ForgeConfigSpec.IntValue ITEM_DURABILITY;
-        final ForgeConfigSpec.BooleanValue STEAL_TIMER;
-        final ForgeConfigSpec.IntValue STEAL_TIME;
-        final ForgeConfigSpec.BooleanValue STEAL_TITLE;
-        final ForgeConfigSpec.BooleanValue PICKUP_BOTH;
-        final ForgeConfigSpec.BooleanValue SHOW_MISSING;
-        final ForgeConfigSpec.BooleanValue SHOW_MISSING_HOVER;
-        final ForgeConfigSpec.BooleanValue POCKET_CHAIN_ENCHANT;
-        final ForgeConfigSpec.BooleanValue LIMIT_STEAL_ITEM;
-        final ForgeConfigSpec.IntValue LIMIT_ITEM_NUMBER;
-        final ForgeConfigSpec.IntValue COOLDOWN_TO_STEAL;
-        final ForgeConfigSpec.BooleanValue COOLDOWN_RESET_SLEEP;
-        final ForgeConfigSpec.BooleanValue GENERATE_LOOT;
-        final ForgeConfigSpec.IntValue GENERATE_LOOT_CHANCE;
+        final ModConfigSpec.BooleanValue DAMAGE_ITEM;
+        final ModConfigSpec.IntValue ITEM_DURABILITY;
+        final ModConfigSpec.BooleanValue STEAL_TIMER;
+        final ModConfigSpec.IntValue STEAL_TIME;
+        final ModConfigSpec.BooleanValue STEAL_TITLE;
+        final ModConfigSpec.BooleanValue PICKUP_BOTH;
+        final ModConfigSpec.BooleanValue SHOW_MISSING;
+        final ModConfigSpec.BooleanValue SHOW_MISSING_HOVER;
+        final ModConfigSpec.BooleanValue POCKET_CHAIN_ENCHANT;
+        final ModConfigSpec.BooleanValue LIMIT_STEAL_ITEM;
+        final ModConfigSpec.IntValue LIMIT_ITEM_NUMBER;
+        final ModConfigSpec.IntValue COOLDOWN_TO_STEAL;
+        final ModConfigSpec.BooleanValue COOLDOWN_RESET_SLEEP;
+        final ModConfigSpec.BooleanValue GENERATE_LOOT;
+        final ModConfigSpec.IntValue GENERATE_LOOT_CHANCE;
 
-        Values(ForgeConfigSpec.Builder builder) {
+        Values(ModConfigSpec.Builder builder) {
             builder.comment("Common config").push("misc");
             SHOW_MISSING = builder.comment("The player must know which slot was stolen?").define("show_missing", true);
             SHOW_MISSING_HOVER = builder.comment("Should Stolen Item has hover info?").define("show_missing_hover", true);

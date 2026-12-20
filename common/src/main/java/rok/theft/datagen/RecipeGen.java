@@ -1,13 +1,14 @@
 package rok.theft.datagen;
 
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.*;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.recipes.RecipeOutput;
 import rok.theft.init.Registry;
 
 import java.util.concurrent.CompletableFuture;
@@ -17,21 +18,36 @@ import java.util.concurrent.CompletableFuture;
  */
 public class RecipeGen extends RecipeProvider {
 	private static final TagKey<Item> LEATHER = TagKey.create(
-			Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "leathers"));
+			Registries.ITEM, Identifier.fromNamespaceAndPath("c", "leathers"));
 
-	public RecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider);
+	protected RecipeGen(HolderLookup.Provider registries, RecipeOutput output) {
+		super(registries, output);
 	}
 
 	@Override
-	public void buildRecipes(RecipeOutput output) {
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC,Registry.THIEF_GLOVE.get())
+	public void buildRecipes() {
+		this.shaped(RecipeCategory.MISC, Registry.THIEF_GLOVE.get())
 				.define('L', LEATHER)
 				.pattern("LLL")
 				.pattern(" LL")
 				.pattern("LLL")
-				.unlockedBy("has_item", has(LEATHER))
-				.save(output);
+				.unlockedBy("has_item", this.has(LEATHER))
+				.save(this.output);
+	}
 
+	public static final class Runner extends RecipeProvider.Runner {
+		public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+			super(output, registries);
+		}
+
+		@Override
+		protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider, RecipeOutput output) {
+			return new RecipeGen(provider, output);
+		}
+
+		@Override
+		public String getName() {
+			return "Theft Recipes";
+		}
 	}
 }

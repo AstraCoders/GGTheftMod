@@ -1,5 +1,6 @@
 package rok.theft;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -76,7 +77,7 @@ public final class Events {
     public static void addToWatchingMap(ServerPlayer target, ServerPlayer player) {
         if (watching.containsKey(target.getUUID())) {
             UUID uuid = watching.get(target.getUUID());
-            ServerPlayer previousPlayer = target.getServer().getPlayerList().getPlayer(uuid);
+            ServerPlayer previousPlayer = target.level().getServer().getPlayerList().getPlayer(uuid);
             if (previousPlayer == null) return;
             previousPlayer.closeContainer();
             watching.remove(target.getUUID());
@@ -85,7 +86,7 @@ public final class Events {
     }
 
     public static void closeInventory(Player player) {
-        if (player.level().isClientSide || !watching.containsValue(player.getUUID())) return;
+        if (player.level().isClientSide() || !watching.containsValue(player.getUUID())) return;
         UUID targetId = watching.entrySet().stream()
                 .filter(entry -> entry.getValue().equals(player.getUUID()))
                 .map(Map.Entry::getKey).findAny().orElse(null);
@@ -95,24 +96,24 @@ public final class Events {
         ServerPlayer serverPlayer = (ServerPlayer) player;
         CooldownUtils.removeCooldown(serverPlayer, "stealing");
         if (Config.COMMON.DAMAGE_ITEM.get()) {
-            serverPlayer.getMainHandItem().hurtAndBreak(1, serverPlayer.serverLevel(), serverPlayer,
+            serverPlayer.getMainHandItem().hurtAndBreak(1, serverPlayer.level(), serverPlayer,
                     item -> serverPlayer.onEquippedItemBroken(item, EquipmentSlot.MAINHAND));
         }
-        serverPlayer.playSound(SoundEvents.LEASH_KNOT_BREAK, 0.5F, 1F);
+        serverPlayer.playSound(SoundEvents.LEAD_BREAK, 0.5F, 1F);
         Theft.setForcedCrouching(serverPlayer, false);
     }
 
     public static void onDeath(LivingEntity entity) {
-        if (entity.level().isClientSide || entity.getType() != EntityType.PLAYER || !watching.containsKey(entity.getUUID())) return;
+        if (entity.level().isClientSide() || entity.getType() != EntityType.PLAYER || !watching.containsKey(entity.getUUID())) return;
         UUID playerId = watching.get(entity.getUUID());
-        ServerPlayer player = entity.getServer().getPlayerList().getPlayer(playerId);
+        ServerPlayer player = entity.level().getServer().getPlayerList().getPlayer(playerId);
         if (player != null) player.closeContainer();
     }
 
     public static void onLoggedOut(Player player) {
-        if (player.level().isClientSide || !watching.containsKey(player.getUUID())) return;
+        if (player.level().isClientSide() || !watching.containsKey(player.getUUID())) return;
         UUID playerId = watching.get(player.getUUID());
-        ServerPlayer thief = player.getServer().getPlayerList().getPlayer(playerId);
+        ServerPlayer thief = player.level().getServer().getPlayerList().getPlayer(playerId);
         if (thief != null) thief.closeContainer();
     }
 
@@ -128,7 +129,7 @@ public final class Events {
     public static void onDayPass(LevelAccessor level) {
         if (!Config.COMMON.COOLDOWN_RESET_SLEEP.get()) return;
         for (Player player : level.players()) {
-            player.getCooldowns().removeCooldown(Registry.THIEF_GLOVE.get());
+            player.getCooldowns().removeCooldown(BuiltInRegistries.ITEM.getKey(Registry.THIEF_GLOVE.get()));
         }
     }
 }

@@ -18,6 +18,7 @@ val modrinth_project_id: String by project
 base.archivesName.set("${mod_id}-fabric-${minecraft_version}")
 
 repositories {
+    maven("https://raw.githubusercontent.com/Fuzss/modresources/main/maven/")
     maven("https://cursemaven.com") {
         content { includeGroup("curse.maven") }
     }
@@ -58,8 +59,15 @@ dependencies {
     mappings(loom.officialMojangMappings())
     modImplementation("net.fabricmc:fabric-loader:$fabric_loader_version")
     modImplementation("net.fabricmc.fabric-api:fabric-api:$fabric_api_version")
-    modImplementation("curse.maven:forge-config-api-port-547434:7213608")
-    compileOnly("com.electronwill.night-config:toml:3.8.0")
+    modImplementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:21.11.1")
+    compileOnly("com.electronwill.night-config:toml:3.8.3")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation("net.fabricmc:fabric-loader-junit:$fabric_loader_version")
+}
+
+tasks.test {
+    useJUnitPlatform()
 }
 
 tasks.processResources {

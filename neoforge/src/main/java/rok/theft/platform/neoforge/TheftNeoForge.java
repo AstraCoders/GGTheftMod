@@ -44,7 +44,7 @@ public final class TheftNeoForge {
                         buffer.writeVarInt(curios.getContainerSize());
                         for (CuriosTheftInventory.CurioSlotType type : curios.getSlotTypes()) {
                             buffer.writeUtf(type.identifier());
-                            buffer.writeResourceLocation(type.icon());
+                            buffer.writeIdentifier(type.icon());
                         }
                     });
                 } else {

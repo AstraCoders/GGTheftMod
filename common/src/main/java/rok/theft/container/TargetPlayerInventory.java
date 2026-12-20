@@ -24,7 +24,7 @@ public class TargetPlayerInventory implements Container {
         return player.getInventory().isEmpty() && (curios == null || curios.isEmpty());
     }
 
-    public int getSlot(int index) {
+    public int getInventorySlot(int index) {
         if (index == 8) {
             return 40;
         } else if (index >= 0 && index <= 3) {
@@ -51,7 +51,7 @@ public class TargetPlayerInventory implements Container {
             int curiosIndex = pIndex - 45;
             return curios != null && curiosIndex < curios.getContainerSize() ? curios.getItem(curiosIndex) : ItemStack.EMPTY;
         }
-        int slot = getSlot(pIndex);
+        int slot = getInventorySlot(pIndex);
         return slot == -1 ? ItemStack.EMPTY : player.getInventory().getItem(slot);
     }
 
@@ -65,7 +65,7 @@ public class TargetPlayerInventory implements Container {
             return curios != null && curiosIndex < curios.getContainerSize() ? curios.removeItem(curiosIndex, count) : ItemStack.EMPTY;
         }
 
-        int slot = getSlot(pIndex);
+        int slot = getInventorySlot(pIndex);
         return slot == -1 ? ItemStack.EMPTY : player.getInventory().removeItem(slot, count);
     }
 
@@ -79,7 +79,7 @@ public class TargetPlayerInventory implements Container {
             return curios != null && curiosIndex < curios.getContainerSize() ? curios.removeItemNoUpdate(curiosIndex) : ItemStack.EMPTY;
         }
 
-        int slot = getSlot(pIndex);
+        int slot = getInventorySlot(pIndex);
         return slot == -1 ? ItemStack.EMPTY : player.getInventory().removeItemNoUpdate(slot);
     }
 
@@ -97,7 +97,7 @@ public class TargetPlayerInventory implements Container {
             return;
         }
 
-        int slot = getSlot(index);
+        int slot = getInventorySlot(index);
 
         if (slot != -1) {
             player.getInventory().setItem(slot, pStack);
@@ -127,7 +127,7 @@ public class TargetPlayerInventory implements Container {
             return curios != null && curiosIndex < curios.getContainerSize() && curios.canPlaceItem(curiosIndex, stack);
         }
 
-        int slot = getSlot(index);
+        int slot = getInventorySlot(index);
         return slot != -1 && player.getInventory().canPlaceItem(slot, stack);
     }
 
