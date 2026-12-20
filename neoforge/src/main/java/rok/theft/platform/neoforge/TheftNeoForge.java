@@ -1,10 +1,15 @@
 package rok.theft.platform.neoforge;
 
-import net.neoforged.bus.api.IEventBus;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
@@ -39,17 +44,30 @@ public final class TheftNeoForge {
 
             @Override
             public void openTheftMenu(ServerPlayer player, MenuProvider provider, Container curiosInventory) {
-                if (ModList.get().isLoaded("curios") && curiosInventory instanceof CuriosTheftInventory curios) {
-                    player.openMenu(provider, buffer -> {
-                        buffer.writeVarInt(curios.getContainerSize());
-                        for (CuriosTheftInventory.CurioSlotType type : curios.getSlotTypes()) {
-                            buffer.writeUtf(type.identifier());
-                            buffer.writeIdentifier(type.icon());
+                player.openMenu(new MenuProvider() {
+                    @Override
+                    public Component getDisplayName() {
+                        return provider.getDisplayName();
+                    }
+
+                    @Override
+                    public AbstractContainerMenu createMenu(int id, Inventory inventory, Player menuPlayer) {
+                        return provider.createMenu(id, inventory, menuPlayer);
+                    }
+
+                    @Override
+                    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+                        if (ModList.get().isLoaded("curios") && curiosInventory instanceof CuriosTheftInventory curios) {
+                            buffer.writeVarInt(curios.getContainerSize());
+                            for (CuriosTheftInventory.CurioSlotType type : curios.getSlotTypes()) {
+                                buffer.writeUtf(type.identifier());
+                                buffer.writeIdentifier(type.icon());
+                            }
+                        } else {
+                            buffer.writeVarInt(0);
                         }
-                    });
-                } else {
-                    player.openMenu(provider, buffer -> buffer.writeVarInt(0));
-                }
+                    }
+                });
             }
 
             @Override

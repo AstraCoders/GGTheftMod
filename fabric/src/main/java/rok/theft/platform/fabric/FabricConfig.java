@@ -1,7 +1,7 @@
 package rok.theft.platform.fabric;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 import rok.theft.Config;
@@ -35,7 +35,7 @@ final class FabricConfig {
     private FabricConfig() {}
 
     static void register() {
-        ConfigRegistry.INSTANCE.register(Theft.MOD_ID, ModConfig.Type.COMMON, SPEC);
+        ConfigRegistry.INSTANCE.register(Theft.MOD_ID, ModConfig.Type.SYNCED, SPEC);
     }
 
     private static final class Values {

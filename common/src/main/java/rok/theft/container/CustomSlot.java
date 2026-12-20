@@ -26,7 +26,7 @@ public class CustomSlot extends Slot {
     }
 
     public CustomSlot(Container pContainer, int pIndex, int pX, int pY, boolean curiosSlot) {
-        super(pContainer, pIndex, pX, pY);
+        super(pContainer, pIndex, pX, pY, curiosSlot ? Slot.Section.EQUIPMENT : (pContainer instanceof Inventory ? Slot.Section.INVENTORY : Slot.Section.CONTAINER));
         this.curiosSlot = curiosSlot;
     }
 

@@ -1,10 +1,10 @@
 package rok.theft.client;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -71,13 +71,14 @@ public class TheftChestScreen extends AbstractContainerScreen<CustomChestContain
     private static final Identifier CURIOS_BACKGROUND = Identifier.fromNamespaceAndPath("curios", "textures/gui/curios/inventory.png");
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor pMatrixStack, int pMouseX, int pMouseY, float pPartialTicks) {
-        super.extractRenderState(pMatrixStack, pMouseX, pMouseY, pPartialTicks);
+    public void extractRenderState(GuiGraphicsExtractor pMatrixStack) {
+        super.extractRenderState(pMatrixStack);
         renderCuriosSlotIcons(pMatrixStack);
         if (infoTime) this.renderInfo(pMatrixStack, CONTAINER_INFO_TIME);
         if (infoItem) this.renderInfo(pMatrixStack, CONTAINER_INFO_ITEM);
-        if (this.hoveredSlot instanceof CustomSlot slot && !slot.hasItem() && slot.getCuriosTooltip() != null) {
-            pMatrixStack.setTooltipForNextFrame(this.font, slot.getCuriosTooltip(), pMouseX, pMouseY);
+        var hovered = this.getHoveredSlot();
+        if (hovered != null && hovered.slot() instanceof CustomSlot slot && !slot.hasItem() && slot.getCuriosTooltip() != null) {
+            pMatrixStack.setTooltipForNextFrame(this.font, slot.getCuriosTooltip(), pMatrixStack.mouseX(), pMatrixStack.mouseY());
         }
 
         int i = (this.width - this.imageWidth) / 2;
@@ -114,20 +115,20 @@ public class TheftChestScreen extends AbstractContainerScreen<CustomChestContain
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor pMatrixStack, int pX, int pY, float pPartialTicks) {
-        super.extractBackground(pMatrixStack, pX, pY, pPartialTicks);
+    public void extractBackground(GuiGraphicsExtractor pMatrixStack) {
+        super.extractBackground(pMatrixStack);
         int i = (this.width - this.imageWidth) / 2;
         int j = (this.height - this.imageHeight) / 2;
         int menuLeft = i + container.getCuriosPanelWidth();
-        pMatrixStack.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND, menuLeft, j, 0, 0, 176, this.containerRows * 18 + 17, 256, 256);
-        pMatrixStack.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND, menuLeft, j + this.containerRows * 18 + 17, 0, 126, 176, 96, 256, 256);
+        pMatrixStack.blit(GuiPipeline.TEXTURED, CONTAINER_BACKGROUND, menuLeft, j, 0, 0, 176, this.containerRows * 18 + 17, 256, 256);
+        pMatrixStack.blit(GuiPipeline.TEXTURED, CONTAINER_BACKGROUND, menuLeft, j + this.containerRows * 18 + 17, 0, 126, 176, 96, 256, 256);
         if (container.getCuriosColumns() > 0) renderCuriosPanel(pMatrixStack, menuLeft, j);
     }
 
     private void renderCuriosSlotIcons(GuiGraphicsExtractor graphics) {
         for (var menuSlot : container.slots) {
             if (menuSlot instanceof CustomSlot slot && slot.isCuriosSlot() && slot.isActive() && !slot.hasItem() && slot.getCuriosIcon() != null) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, slot.getCuriosIcon(), this.leftPos + slot.x, this.topPos + slot.y, 16, 16);
+                graphics.blitSprite(GuiPipeline.TEXTURED, slot.getCuriosIcon(), this.leftPos + slot.x, this.topPos + slot.y, 16, 16);
             }
         }
     }
@@ -141,19 +142,19 @@ public class TheftChestScreen extends AbstractContainerScreen<CustomChestContain
             int rows = container.getCuriosRowsInColumn(column);
             int panelHeight = 7 + rows * 18;
             int textureX = 91 + (column == 0 ? 0 : 7);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, CURIOS_BACKGROUND, menuLeft + xOffset, yOffset, textureX, 0, 25, panelHeight, 256, 256);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, CURIOS_BACKGROUND, menuLeft + xOffset, yOffset + panelHeight, textureX, 159, 25, 7, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, CURIOS_BACKGROUND, menuLeft + xOffset, yOffset, textureX, 0, 25, panelHeight, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, CURIOS_BACKGROUND, menuLeft + xOffset, yOffset + panelHeight, textureX, 159, 25, 7, 256, 256);
 
             if (columns == 1) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, CURIOS_BACKGROUND, menuLeft + xOffset + 7, yOffset, textureX + 7, 0, 25, panelHeight, 256, 256);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, CURIOS_BACKGROUND, menuLeft + xOffset + 7, yOffset + panelHeight, textureX + 7, 159, 25, 7, 256, 256);
+                graphics.blit(GuiPipeline.TEXTURED, CURIOS_BACKGROUND, menuLeft + xOffset + 7, yOffset, textureX + 7, 0, 25, panelHeight, 256, 256);
+                graphics.blit(GuiPipeline.TEXTURED, CURIOS_BACKGROUND, menuLeft + xOffset + 7, yOffset + panelHeight, textureX + 7, 159, 25, 7, 256, 256);
             }
             xOffset += column == 0 ? 25 : 18;
         }
 
         xOffset -= columns * 18;
         for (int column = 0; column < columns; column++) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, CURIOS_BACKGROUND, menuLeft + xOffset, yOffset + 7, 7, 7, 18, container.getCuriosRowsInColumn(column) * 18, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, CURIOS_BACKGROUND, menuLeft + xOffset, yOffset + 7, 7, 7, 18, container.getCuriosRowsInColumn(column) * 18, 256, 256);
             xOffset += 18;
         }
     }
@@ -161,7 +162,7 @@ public class TheftChestScreen extends AbstractContainerScreen<CustomChestContain
     protected void renderInfo(GuiGraphicsExtractor pMatrixStack, Identifier FRAME) {
         int i = (this.width - this.imageWidth) / 2 + container.getCuriosPanelWidth();
         int j = (this.height - 16) / 2;
-        pMatrixStack.blit(RenderPipelines.GUI_TEXTURED, FRAME, i, j - this.containerRows * 18 - 14, 0, 0, 176, 16, 256, 256);
+        pMatrixStack.blit(GuiPipeline.TEXTURED, FRAME, i, j - this.containerRows * 18 - 14, 0, 0, 176, 16, 256, 256);
     }
 
 }

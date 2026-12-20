@@ -1,8 +1,6 @@
 package rok.theft.datagen;
 
-import net.minecraft.core.RegistrySetBuilder;
-import net.minecraft.data.recipes.RecipeProvider;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
 /*
  * @author Lucasmellof, Lucas de Mello Freitas created on 05/04/2026
@@ -10,9 +8,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 public final class DataGenerator {
     private DataGenerator() {}
 
-    public static void onGatherData(GatherDataEvent.Server event) {
-        event.getDefaultPackGenerator().createReloadableRegistryObjects(
-                new RegistrySetBuilder().add(RecipeProvider.asBootstrap(RecipeGen::new))
-        );
+    public static void onGatherData(GatherDataRegistryEntriesEvent event) {
+        event.recipe(RecipeGen::new);
     }
 }
